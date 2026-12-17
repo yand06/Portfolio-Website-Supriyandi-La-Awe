@@ -31,9 +31,9 @@ export const TestimonialCard = ({ testimonial }: TestimonialCardProps) => {
         </div>
 
         <div className="flex-1">
-          <h4 className="font-semibold text-foreground">
+          <h3 className="font-semibold text-foreground">
             {testimonial.name}
-          </h4>
+          </h3>
           <p className="text-sm text-muted-foreground">
             {testimonial.role} at {testimonial.company}
           </p>

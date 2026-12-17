@@ -47,7 +47,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.ariaLabel}
-                className="group p-2 rounded-lg text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                className="group inline-flex items-center justify-center w-11 h-11 rounded-lg text-muted-foreground transition-all duration-300 hover:text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
               >
                 <link.icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
               </a>
@@ -63,7 +63,7 @@ export const Footer = () => {
               © {currentYear}{" "}
               <span className="font-medium">Supriyandi La Awe</span>
             </p>
-            <p className="text-xs text-muted-foreground/70">
+            <p className="text-xs text-muted-foreground">
               All rights reserved.
             </p>
           </div>
