@@ -22,9 +22,9 @@ export const AnimatedGridItem = ({
   return (
     <div
       ref={ref}
-      data-delay-index={index}
+      data-delay-index={Math.min(index, 6)}
       onClick={onClick} // Tambahkan ini
-      className={`stagger-item transition-all duration-700 ${
+      className={`stagger-item ${
         isVisible ? "scroll-visible" : "scroll-hidden-scale"
       } ${onClick ? "cursor-pointer" : ""} ${className}`} // Tambahkan cursor
     >

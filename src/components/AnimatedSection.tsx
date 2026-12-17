@@ -26,10 +26,7 @@ export const AnimatedSection = ({
   }[animationType];
 
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ${animationClass} ${className}`}
-    >
+    <div ref={ref} className={`${animationClass} ${className}`}>
       {children}
     </div>
   );

@@ -12,7 +12,7 @@ const AnimatedProductItem = ({ product }: { product: Product }) => {
   return (
     <div
       ref={productAnimation.elementRef}
-      className={`transition-all duration-700 ${
+      className={`${
         productAnimation.isVisible ? "scroll-visible" : "scroll-hidden-right"
       }`}
     >
@@ -28,7 +28,7 @@ export const ProductList = ({ products }: ProductListProps) => {
     <section id="products" className="py-12">
       <div
         ref={titleAnimation.elementRef}
-        className={`flex items-center justify-between mb-6 transition-all duration-700 ${
+        className={`flex items-center justify-between mb-6 ${
           titleAnimation.isVisible ? "scroll-visible" : "scroll-hidden"
         }`}
       >

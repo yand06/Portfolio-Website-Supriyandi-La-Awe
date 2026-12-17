@@ -13,7 +13,7 @@ const AnimatedProjectItem = ({ project }: { project: Project }) => {
   return (
     <div
       ref={projectAnimation.elementRef}
-      className={`transition-all duration-700 ${
+      className={`${
         projectAnimation.isVisible ? "scroll-visible" : "scroll-hidden-left"
       }`}
     >
@@ -37,7 +37,7 @@ export const ProjectList = ({ projects }: ProjectListProps) => {
     <section id="projects" className="py-12">
       <div
         ref={titleAnimation.elementRef}
-        className={`flex items-center justify-between mb-6 transition-all duration-700 ${
+        className={`flex items-center justify-between mb-6 ${
           titleAnimation.isVisible ? "scroll-visible" : "scroll-hidden"
         }`}
       >
