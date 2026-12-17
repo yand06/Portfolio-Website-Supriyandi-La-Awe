@@ -1,4 +1,4 @@
-import { MapPin, Copy, CheckCircle2 } from "lucide-react";
+import { MapPin, Copy, CheckCircle2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -55,6 +55,28 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
             {profile.role}
           </p>
 
+          <p className="text-sm sm:text-base text-muted-foreground mb-4 max-w-xl">
+            I build robust web applications end to end using Java Spring Boot,
+            Hibernate, React, TypeScript, and Tailwind CSS — scalable backend
+            systems paired with modern responsive frontends.
+          </p>
+
+          <ul
+            aria-label="Core technologies"
+            className="flex flex-wrap justify-center md:justify-start gap-2 mb-4"
+          >
+            {["Java", "Spring Boot", "React", "TypeScript", "Tailwind CSS"].map(
+              (tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-secondary-foreground"
+                >
+                  {tech}
+                </li>
+              ),
+            )}
+          </ul>
+
           <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground mb-4">
             <MapPin className="w-4 h-4" />
             <span className="text-sm sm:text-base">{profile.location}</span>
@@ -70,8 +92,21 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
 
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Button
-              onClick={handleHireMe}
+              asChild
               className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground"
+            >
+              <a
+                href={`mailto:${profile.email}`}
+                className="min-h-[44px]"
+              >
+                <Mail className="w-5 h-5 mr-2" />
+                Email Me
+              </a>
+            </Button>
+            <Button
+              onClick={handleHireMe}
+              variant="outline"
+              className="w-full sm:w-auto min-h-[44px]"
             >
               <img
                 src={fastworkIconImg}
@@ -83,7 +118,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
             <Button
               onClick={handleCopyEmail}
               variant="secondary"
-              className="w-full sm:w-auto bg-secondary hover:bg-secondary/80"
+              className="w-full sm:w-auto min-h-[44px] bg-secondary hover:bg-secondary/80"
             >
               <Copy className="w-5 h-5 mr-2" />
               Copy Email
