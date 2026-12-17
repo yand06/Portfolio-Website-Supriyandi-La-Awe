@@ -1,0 +1,26 @@
+# Supriyandi La Awe — Portfolio
+
+> Fullstack Developer from Jakarta, Indonesia. Builds scalable backend systems with Java Spring Boot and modern responsive frontends with React, TypeScript, and Tailwind CSS.
+
+## Sections
+
+- [Home](https://portfolio-website-supriyandi-la-awe.vercel.app/): Introduction and core technologies
+- [About](https://portfolio-website-supriyandi-la-awe.vercel.app/#about): Skills and background
+- [Projects](https://portfolio-website-supriyandi-la-awe.vercel.app/#projects): Five projects (1 web app, 4 desktop apps)
+- [Testimonials](https://portfolio-website-supriyandi-la-awe.vercel.app/#testimonials): Client feedback from Fastwork
+- [Contact](https://portfolio-website-supriyandi-la-awe.vercel.app/#contact): Email and Fastwork profile
+
+## Projects
+
+- [Agenin Project (Web App)](https://portfolio-website-supriyandi-la-awe.vercel.app/projects/1): MLM and commission management system — React, Spring Boot, PostgreSQL, Apache Kafka
+- [Cash Flow Management System (Desktop App)](https://portfolio-website-supriyandi-la-awe.vercel.app/projects/2): Personal finance tracker — Java Swing, MySQL
+- [Resi Tracker Sheet (Desktop App)](https://portfolio-website-supriyandi-la-awe.vercel.app/projects/3): Logistics shipment tracking — Java Swing, MySQL, JasperReports
+- [Employee Selection Decision Support System (Desktop App)](https://portfolio-website-supriyandi-la-awe.vercel.app/projects/4): SAW method for employee ranking — Java Swing, MySQL
+- [Inventory Management & Apriori Analysis System (Desktop App)](https://portfolio-website-supriyandi-la-awe.vercel.app/projects/5): Stock control with market basket analysis — Java Swing, MySQL
+
+## Links
+
+- [GitHub](https://github.com/yand06)
+- [LinkedIn](https://www.linkedin.com/in/supriyandi-la-awe)
+- [Instagram](https://instagram.com/yand_la)
+- [Email](mailto:supriyandilaawe@gmail.com)
