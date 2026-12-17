@@ -48,17 +48,15 @@ const AboutMeCard = () => {
       className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8"
     >
       <p className="text-base md:text-lg text-foreground mb-4 leading-relaxed">
-        I am a dedicated and passionate{" "}
-        <button
-          onClick={() =>
-            handleLinkClick(
-              "https://www.dicoding.com/blog/apa-itu-full-stack-developer-keahlian-keahlian-yang-harus-dikuasai/"
-            )
-          }
+         I am a dedicated and passionate{" "}
+        <a
+          href="https://www.dicoding.com/blog/apa-itu-full-stack-developer-keahlian-keahlian-yang-harus-dikuasai/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="font-semibold text-primary hover:text-primary/80 transition-colors underline decoration-primary/30 hover:decoration-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
         >
           Fullstack Developer
-        </button>{" "}
+        </a>{" "}
         specializing in building robust web applications using Java Spring
         Boot, Hibernate, Vite, React, TypeScript, and Tailwind CSS. I focus
         on creating efficient, user-friendly solutions with experience
@@ -66,16 +64,14 @@ const AboutMeCard = () => {
       </p>
       <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
         I thrive in{" "}
-        <button
-          onClick={() =>
-            handleLinkClick(
-              "https://www.dicoding.com/blog/konsep-agile-pada-software-development/"
-            )
-          }
+        <a
+          href="https://www.dicoding.com/blog/konsep-agile-pada-software-development/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="font-semibold text-primary hover:text-primary/80 transition-colors underline decoration-primary/30 hover:decoration-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
         >
           Agile
-        </button>{" "}
+        </a>{" "}
         team environments, prioritizing clean code and automated testing to
         ensure reliability. Beyond coding, I am continuously learning new
         technologies and enjoy sharing knowledge through blogging and
@@ -115,13 +111,9 @@ export const AboutMe = () => {
       icon: Wrench,
       title: "Tools",
       description:
-        "InteliJ IDEA, VS Code, Git, Postman, DBeaver, Redis Insight, Apache Netbeans, Laragon",
+        "IntelliJ IDEA, VS Code, Git, Postman, DBeaver, Redis Insight, Apache Netbeans, Laragon",
     },
   ];
-
-  const handleLinkClick = (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <section id="about" className="py-12">
