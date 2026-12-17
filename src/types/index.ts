@@ -22,6 +22,8 @@ export interface Project {
   features?: string[];
   screenshots?: string[];
   reflection?: string;
+  category?: string;
+  techStack?: string[];
 }
 
 export interface Product {
