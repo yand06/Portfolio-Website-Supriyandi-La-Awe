@@ -1,14 +1,21 @@
-import { Code2, Database, Server, Globe, Wrench } from "lucide-react";
+import {
+  Monitor,
+  Server,
+  Cloud,
+  Settings,
+  Download,
+  Mail,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { AnimatedGridItem } from "@/components/AnimatedGrid";
-import { useTilt } from "@/hooks/use-tilt";
 
-// Skill Item Component - Hook di top level
 interface SkillItemProps {
   skill: {
     icon: React.ElementType;
     title: string;
     description: string;
+    active?: boolean;
   };
   index: number;
 }
@@ -17,123 +24,103 @@ const SkillItem = ({ skill, index }: SkillItemProps) => {
   return (
     <AnimatedGridItem
       index={index}
-      className="bg-card rounded-xl shadow-sm border border-border p-6 hover-lift hover-glow"
+      className={`flex h-full min-h-[104px] items-center gap-3 rounded-xl border p-4 transition-colors hover:border-primary/60 hover:bg-[hsl(var(--active-surface))] ${
+        skill.active
+          ? "border-primary/60 bg-active-surface"
+          : "border-border bg-card"
+      }`}
     >
-      <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-          <skill.icon className="w-6 h-6 text-primary" />
-        </div>
-        <div className="flex-1">
-          <h3 className="font-semibold text-foreground mb-2 text-base md:text-lg">
-            {skill.title}
-          </h3>
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-            {skill.description}
-          </p>
-        </div>
+      <skill.icon className="h-7 w-7 flex-shrink-0 text-primary" />
+      <div className="min-w-0">
+        <h3 className="text-[16px] font-bold leading-snug text-foreground mb-0.5">
+          {skill.title}
+        </h3>
+        <p className="text-sm leading-snug text-dim">
+          {skill.description}
+        </p>
       </div>
     </AnimatedGridItem>
-  );
-};
-
-const AboutMeCard = () => {
-  const { setRef, style, handleMouseMove, handleMouseLeave } = useTilt();
-
-  return (
-    <div
-      ref={setRef}
-      style={style}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8"
-    >
-      <p className="text-base md:text-lg text-foreground mb-4 leading-relaxed">
-         I am a dedicated and passionate{" "}
-        <a
-          href="https://www.dicoding.com/blog/apa-itu-full-stack-developer-keahlian-keahlian-yang-harus-dikuasai/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-primary hover:text-primary/80 transition-colors underline decoration-primary/30 hover:decoration-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
-        >
-          Fullstack Developer
-        </a>{" "}
-        specializing in building robust web applications using Java Spring
-        Boot, Hibernate, Vite, React, TypeScript, and Tailwind CSS. I focus
-        on creating efficient, user-friendly solutions with experience
-        delivering scalable backend systems and modern responsive frontends.
-      </p>
-      <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
-        I thrive in{" "}
-        <a
-          href="https://www.dicoding.com/blog/konsep-agile-pada-software-development/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-primary hover:text-primary/80 transition-colors underline decoration-primary/30 hover:decoration-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
-        >
-          Agile
-        </a>{" "}
-        team environments, prioritizing clean code and automated testing to
-        ensure reliability. Beyond coding, I am continuously learning new
-        technologies and enjoy sharing knowledge through blogging and
-        mentoring.
-      </p>
-      <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-        I believe the right technology and effective collaboration drive
-        successful projects. Let's build something great together!
-      </p>
-    </div>
   );
 };
 
 export const AboutMe = () => {
   const skills = [
     {
-      icon: Code2,
-      title: "Frontend Development",
-      description: "Vite, React, TypeScript, Tailwind CSS",
+      icon: Monitor,
+      title: "Frontend",
+      description: "React, TypeScript, Tailwind CSS",
     },
     {
       icon: Server,
-      title: "Backend Development",
-      description: "Java, Spring Boot, REST APIs, Apache Kafka",
+      title: "Backend",
+      description: "Java, Spring Boot, JPA, PostgreSQL",
+      active: true,
     },
     {
-      icon: Database,
-      title: "Database Management",
-      description: "PostgreSQL, MySQL, Redis",
+      icon: Cloud,
+      title: "DevOps & Cloud",
+      description: "Docker, AWS, Tencent Cloud",
     },
     {
-      icon: Globe,
-      title: "Cloud & DevOps",
-      description: "Docker, Vercel",
-    },
-    {
-      icon: Wrench,
+      icon: Settings,
       title: "Tools",
-      description:
-        "IntelliJ IDEA, VS Code, Git, Postman, DBeaver, Redis Insight, Apache Netbeans, Laragon",
+      description: "Git, Maven, DBeaver, n8n, VS Code",
     },
   ];
 
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section id="about" className="py-12">
-      {/* Title */}
-      <AnimatedSection threshold={0.1}>
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-          About Me
-        </h2>
-      </AnimatedSection>
+    <section id="about" className="py-16">
+      <div className="grid gap-12 lg:grid-cols-[47fr_53fr] lg:items-start">
+        <AnimatedSection threshold={0.1}>
+          <span className="badge-section mb-5">About Me</span>
+          <h2 className="text-[36px] font-bold leading-[42px] text-foreground mb-5">
+            Turning business needs
+            <br />
+            into working solutions.
+          </h2>
+          <p className="text-[16px] leading-[26px] text-muted-foreground mb-7">
+            I'm a dedicated developer with a strong interest in building robust
+            and scalable web applications. I enjoy solving real-world problems,
+            collaborating with teams, and continuously learning new
+            technologies.
+          </p>
 
-      {/* Description Card */}
-      <AnimatedSection threshold={0.2} className="mb-8">
-        <AboutMeCard />
-      </AnimatedSection>
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <Button
+              asChild
+              variant="outline"
+              className="h-[52px] w-full rounded-xl border border-foreground/30 bg-transparent px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary/60 hover:bg-secondary/70 sm:w-auto"
+            >
+              <a
+                href="https://drive.google.com/file/d/1gfIXAb1eDbCpyJdg6m3z_29u8LRTMXbQ/preview"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download className="w-4 h-4" />
+                Download CV
+              </a>
+            </Button>
+            <Button
+              type="button"
+              onClick={scrollToContact}
+              variant="outline"
+              className="h-[52px] w-full rounded-xl border border-border bg-transparent px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary/70 sm:w-auto"
+            >
+              <Mail className="w-4 h-4" />
+              Contact Me
+            </Button>
+          </div>
+        </AnimatedSection>
 
-      {/* Skills Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {skills.map((skill, index) => (
-          <SkillItem key={skill.title} skill={skill} index={index} />
-        ))}
+        <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2">
+          {skills.map((skill, index) => (
+            <SkillItem key={skill.title} skill={skill} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   );

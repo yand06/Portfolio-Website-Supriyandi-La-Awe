@@ -1,67 +1,67 @@
-import { ChevronRight, Code2 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useTilt } from "@/hooks/use-tilt";
-import type { Project } from "@/types";
+import { ExternalLink } from "lucide-react";
 
-interface ProjectItemProps {
-  project: Project;
+export interface ProjectCardData {
+  title: string;
+  description: string;
+  tags: string[];
+  href: string;
+  thumbnail: string;
 }
 
+interface ProjectItemProps {
+  project: ProjectCardData;
+}
+
+const TAG_STYLES: Record<string, string> = {
+  React:
+    "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300",
+  "Spring Boot":
+    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300",
+  PostgreSQL:
+    "border-slate-400/30 bg-slate-400/10 text-slate-700 dark:border-slate-400/25 dark:bg-slate-400/10 dark:text-slate-300",
+};
+
 export const ProjectItem = ({ project }: ProjectItemProps) => {
-  const { setRef, style, handleMouseMove, handleMouseLeave } = useTilt();
-  const stack = project.techStack?.length
-    ? project.techStack
-    : project.technologies?.slice(0, 4) ?? [];
-
   return (
-    <Link
-      ref={setRef}
-      style={style}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      to={`/projects/${project.id}`}
-      className="block bg-card border border-border rounded-xl p-4 hover:bg-secondary/50 hover-lift hover-glow transition-smooth cursor-pointer group"
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="flex items-center gap-4">
-        {project.heroImage ? (
-          <div className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border border-border bg-secondary">
-            <img
-              src={project.heroImage}
-              alt={`${project.title} preview`}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ) : (
-          <div className="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-            <Code2 className="w-6 h-6 text-primary" />
-          </div>
-        )}
-
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h3 className="font-semibold text-foreground group-hover:text-primary transition-smooth">
-              {project.title}
-            </h3>
-            {project.category && (
-              <span className="rounded-full border border-border bg-secondary/60 px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
-                {project.category}
-              </span>
-            )}
-          </div>
-          <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
-            {project.description}
-          </p>
-          {stack.length > 0 && (
-            <p className="text-xs text-muted-foreground/90 line-clamp-1">
-              {stack.join(" · ")}
-            </p>
-          )}
-        </div>
-
-        <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-smooth flex-shrink-0" />
+      <div className="mb-4 h-[140px] overflow-hidden rounded-lg bg-secondary">
+        <img
+          src={project.thumbnail}
+          alt={`${project.title} preview`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
       </div>
-    </Link>
+
+      <h3 className="text-[18px] font-bold text-foreground mb-2 transition-colors group-hover:text-primary">
+        {project.title}
+      </h3>
+
+      <p className="mb-5 flex-1 text-sm leading-relaxed text-dim">
+        {project.description}
+      </p>
+
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
+                TAG_STYLES[tag] ?? "border-border bg-secondary text-muted-foreground"
+              }`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <ExternalLink className="h-[18px] w-[18px] flex-shrink-0 text-dim transition-colors group-hover:text-primary" />
+      </div>
+    </a>
   );
 };

@@ -1,5 +1,6 @@
 import { TopBar } from "@/components/TopBar";
 import { ProfileCard } from "@/components/ProfileCard";
+import { StatsBar } from "@/components/StatsBar";
 import { AboutMe } from "@/components/AboutMe";
 import { ProjectList } from "@/components/ProjectList";
 import { ProductList } from "@/components/ProductList";
@@ -22,14 +23,17 @@ const Index = ({ projects }: IndexProps) => {
   );
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <TopBar />
 
-      <main className="container mx-auto px-4 py-8 pb-24 md:pb-8 max-w-4xl">
+      <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         {/* Hero Section */}
-        <section id="home" className="pt-20 pb-8">
+        <section id="home" className="relative pt-28 pb-16 md:pt-32">
           <ProfileCard profile={profile} />
         </section>
+
+        {/* Stats Bar */}
+        <StatsBar />
 
         {/* About Section */}
         <AboutMe />
@@ -49,10 +53,7 @@ const Index = ({ projects }: IndexProps) => {
         <CallToAction email={profile.email} />
       </main>
 
-      {/* Footer */}
-      <div className="container mx-auto px-4 max-w-4xl mb-16">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 };

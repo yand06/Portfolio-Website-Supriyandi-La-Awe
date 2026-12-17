@@ -1,128 +1,144 @@
-import { MapPin, Copy, CheckCircle2, Mail } from "lucide-react";
+import { Send, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
 import type { Profile } from "@/types";
 import avatarImg from "@/assets/avatar.jpg";
-import fastworkIconImg from "@/assets/fastwork-icon.png";
-import { useTilt } from "@/hooks/use-tilt";
 
 interface ProfileCardProps {
   profile: Profile;
 }
 
 export const ProfileCard = ({ profile }: ProfileCardProps) => {
-  const { setRef, style, handleMouseMove, handleMouseLeave } = useTilt();
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
-    toast.success("Email copied to clipboard!");
-  };
-
-  const handleHireMe = () => {
-    window.open(
-      "https://fastwork.id/user/supriyandi",
-      "_blank",
-      "noopener,noreferrer"
-    );
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div
-      ref={setRef}
-      style={style}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="bg-card rounded-2xl shadow-sm border border-border p-4 sm:p-6 md:p-8 hover:shadow-md transition-smooth animate-fade-in">
-      {/* Mobile: Avatar di tengah atas */}
-      {/* Tablet & Desktop: Avatar di kanan */}
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-        {/* Avatar - Muncul pertama di mobile */}
-        <div className="flex-shrink-0 order-first md:order-last mt-2 md:mt-0 animate-slide-in-right">
-          <img
-            src={avatarImg}
-            alt={profile.name}
-            className="w-32 h-32 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-3xl object-cover border-4 border-border shadow-md hover:scale-105 transition-transform duration-300"
-          />
-        </div>
+    <div className="relative">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <defs>
+          <filter id="hero-line-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="12" />
+          </filter>
+        </defs>
+        <path
+          d="M-40 540 C 240 500 520 420 760 280 C 940 172 1080 90 1240 30"
+          stroke="hsl(var(--primary))"
+          strokeOpacity="0.2"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-40 575 C 260 525 560 445 800 305 C 970 200 1100 125 1240 65"
+          stroke="hsl(var(--primary))"
+          strokeOpacity="0.1"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-40 540 C 240 500 520 420 760 280 C 940 172 1080 90 1240 30"
+          stroke="hsl(var(--primary))"
+          strokeOpacity="0.16"
+          strokeWidth="14"
+          filter="url(#hero-line-glow)"
+        />
+      </svg>
 
-        {/* Content */}
-        <div className="flex-1 w-full text-center md:text-left animate-slide-in-left">
-          <h1 className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-2">
-            {profile.name}
+      <div className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span className="badge-section mb-6">Fullstack Developer</span>
+
+          <h1 className="text-[36px] sm:text-[44px] lg:text-[52px] font-extrabold leading-[1.1] text-foreground mb-6">
+            <span className="block">Building reliable</span>
+            <span className="block">and user-friendly</span>
+            <span className="block text-primary">digital products.</span>
           </h1>
-          <p className="text-md sm:text-xl md:text-2xl text-muted-foreground mb-3">
-            {profile.role}
+
+          <p className="text-[17px] leading-[28px] text-muted-foreground max-w-[490px] mb-8">
+            I'm Supriyandi La Awe, a developer who enjoys turning ideas into
+            practical, scalable, and maintainable solutions — from the backend
+            to the user experience.
           </p>
 
-          <p className="text-sm sm:text-base text-muted-foreground mb-4 max-w-xl">
-            I build robust web applications end to end using Java Spring Boot,
-            Hibernate, React, TypeScript, and Tailwind CSS — scalable backend
-            systems paired with modern responsive frontends.
-          </p>
-
-          <ul
-            aria-label="Core technologies"
-            className="flex flex-wrap justify-center md:justify-start gap-2 mb-4"
-          >
-            {["Java", "Spring Boot", "React", "TypeScript", "Tailwind CSS"].map(
-              (tech) => (
-                <li
-                  key={tech}
-                  className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-secondary-foreground"
-                >
-                  {tech}
-                </li>
-              ),
-            )}
-          </ul>
-
-          <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground mb-4">
-            <MapPin className="w-4 h-4" />
-            <span className="text-sm sm:text-base">{profile.location}</span>
-          </div>
-
-          {profile.available && (
-            <div className="flex justify-center md:justify-start mb-6">
-              <Badge className="bg-primary/10 text-primary hover:bg-primary/20 border-primary/20">
-                Available for work
-              </Badge>
-            </div>
-          )}
-
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <Button
               asChild
-              className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="btn-glow h-[52px] w-full rounded-xl bg-primary px-6 text-[15px] font-semibold text-primary-foreground hover:bg-primary/90 sm:w-auto"
             >
-              <a
-                href={`mailto:${profile.email}`}
-                className="min-h-[44px]"
-              >
-                <Mail className="w-5 h-5 mr-2" />
-                Email Me
+              <a href={`mailto:${profile.email}`}>
+                <Send className="w-4 h-4" />
+                Get in Touch
               </a>
             </Button>
             <Button
-              onClick={handleHireMe}
+              type="button"
               variant="outline"
-              className="w-full sm:w-auto min-h-[44px]"
+              onClick={() => scrollTo("projects")}
+              className="h-[52px] w-full rounded-xl border border-border bg-transparent px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary/70 sm:w-auto"
             >
-              <img
-                src={fastworkIconImg}
-                alt="Fastwork"
-                className="w-5 h-5 mr-2"
-              />
-              Get in Touch
+              <Github className="w-4 h-4" />
+              View Projects
             </Button>
-            <Button
-              onClick={handleCopyEmail}
-              variant="secondary"
-              className="w-full sm:w-auto min-h-[44px] bg-secondary hover:bg-secondary/80"
-            >
-              <Copy className="w-5 h-5 mr-2" />
-              Copy Email
-            </Button>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[430px]">
+          <svg
+            viewBox="0 0 336 308"
+            role="img"
+            aria-label="Portrait of Supriyandi La Awe"
+            className="relative z-10 h-auto w-full overflow-visible"
+          >
+            <defs>
+              <clipPath id="hero-photo-clip">
+                <path d="M84 30 L312 3 Q336 0 332 24 L288 281 Q284 305 260 305 L24 308 Q0 308 5 285 L55 56 Q60 33 84 30 Z" />
+              </clipPath>
+              <linearGradient id="hero-photo-overlay" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="55%" stopColor="#0B1018" stopOpacity="0" />
+                <stop offset="100%" stopColor="#0B1018" stopOpacity="0.55" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M84 30 L312 3 Q336 0 332 24 L288 281 Q284 305 260 305 L24 308 Q0 308 5 285 L55 56 Q60 33 84 30 Z"
+              transform="translate(20 20)"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeOpacity="0.35"
+              strokeWidth="1.4"
+            />
+
+            <image
+              href={avatarImg}
+              x="0"
+              y="0"
+              width="336"
+              height="308"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#hero-photo-clip)"
+            />
+            <rect
+              x="0"
+              y="0"
+              width="336"
+              height="308"
+              fill="url(#hero-photo-overlay)"
+              clipPath="url(#hero-photo-clip)"
+            />
+          </svg>
+
+          <div className="absolute left-0 top-[65%] z-20 flex h-[80px] w-[90px] -translate-y-1/2 -rotate-6 items-center justify-center rounded-xl border border-primary/70 bg-card shadow-[0_0_30px_hsl(var(--primary)/0.3)] lg:-left-6">
+            <span className="font-mono text-2xl font-bold text-primary">
+              &lt;/&gt;
+            </span>
+          </div>
+
+          <div className="absolute bottom-1 right-0 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-card/95 px-4 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+            Available for work
           </div>
         </div>
       </div>

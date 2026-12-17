@@ -1,93 +1,104 @@
-import { Copy } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { useTilt } from "@/hooks/use-tilt";
-import fastworkIconImg from "@/assets/fastwork-icon.png";
-import { toast } from "sonner";
+import logoImg from "@/assets/MY LOGO.png";
 
 interface CallToActionProps {
   email: string;
 }
 
 export const CallToAction = ({ email }: CallToActionProps) => {
-  const ctaAnimation = useScrollAnimation({ threshold: 0.3 });
-  const { setRef, style, handleMouseMove, handleMouseLeave } = useTilt();
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    toast.success("Email copied to clipboard!");
-  };
-
   const handleHireMe = () => {
     window.open(
       "https://fastwork.id/user/supriyandi",
       "_blank",
-      "noopener,noreferrer"
+      "noopener,noreferrer",
     );
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24">
-      <div
-        ref={ctaAnimation.elementRef}
-        className={`${
-          ctaAnimation.isVisible ? "scroll-visible" : "scroll-hidden-scale"
-        }`}
-      >
-        <div
-          ref={setRef}
-          style={style}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="bg-gradient-to-br from-primary/5 via-accent/5 to-primary/5 rounded-3xl p-8 md:p-12 text-center border border-border hover-glow"
+    <section id="contact" className="pt-16">
+      <div className="relative min-h-[236px] overflow-hidden rounded-[32px] border border-primary/30 bg-[linear-gradient(115deg,#0F1820_0%,#0E1D22_55%,#0D2A2A_100%)] p-8 md:pr-12 md:pl-16">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 260"
+          preserveAspectRatio="none"
+          fill="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            Let's work together.
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-2 max-w-2xl mx-auto">
-            Creating efficient and scalable web & backend solutions.
-          </p>
-          <p className="text-base text-foreground mb-8">
-            <a
-              href={`mailto:${email}`}
-              className="underline decoration-primary/40 hover:decoration-primary underline-offset-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
-            >
-              {email}
-            </a>
-          </p>
+          <defs>
+            <filter id="cta-line-glow" x="-20%" y="-50%" width="140%" height="200%">
+              <feGaussianBlur stdDeviation="10" />
+            </filter>
+          </defs>
+          <path
+            d="M420 250 C 640 190 760 120 1180 10"
+            stroke="hsl(var(--primary))"
+            strokeOpacity="0.16"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M470 260 C 700 205 830 135 1200 40"
+            stroke="hsl(var(--primary))"
+            strokeOpacity="0.1"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M420 250 C 640 190 760 120 1180 10"
+            stroke="hsl(var(--primary))"
+            strokeOpacity="0.16"
+            strokeWidth="12"
+            filter="url(#cta-line-glow)"
+          />
+        </svg>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg"
-            >
-              <a href={`mailto:${email}`} className="min-h-[44px]">
-                Email Me
-              </a>
-            </Button>
-            <Button
-              onClick={handleHireMe}
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto min-h-[44px]"
-            >
-              <img
-                src={fastworkIconImg}
-                alt="Fastwork"
-                className="w-5 h-5 mr-2"
-              />
-              Get in Touch
-            </Button>
-            <Button
-              onClick={handleCopyEmail}
-              variant="secondary"
-              className="w-full sm:w-auto min-h-[44px] bg-secondary hover:bg-secondary/80"
-            >
-              <Copy className="w-5 h-5 mr-2" />
-              Copy Email
-            </Button>
+        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="mb-3 text-[32px] font-bold leading-[1.15] text-[#F1F5F9] sm:text-[40px]">
+              Let’s work <span className="text-primary">together.</span>
+            </h2>
+            <p className="mb-8 text-[18px] leading-relaxed text-[#B6BEC9]">
+              Creating efficient and scalable solutions for a better future.
+            </p>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <Button
+                asChild
+                className="btn-glow h-[52px] w-full rounded-xl bg-primary px-6 text-[15px] font-semibold text-primary-foreground hover:bg-primary/90 sm:w-auto"
+              >
+                <a href={`mailto:${email}`}>
+                  <Mail className="w-4 h-4" />
+                  Start a Project →
+                </a>
+              </Button>
+              <Button
+                type="button"
+                onClick={handleHireMe}
+                variant="outline"
+                className="h-[52px] w-full rounded-xl border border-white/20 bg-transparent px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary/60 hover:bg-white/[0.08] sm:w-auto"
+              >
+                <Send className="w-4 h-4" />
+                Get in Touch
+              </Button>
+            </div>
           </div>
+
+          <span
+            aria-hidden="true"
+            className="hidden h-[105px] w-[145px] flex-shrink-0 lg:block"
+            style={{
+              WebkitMaskImage: `url("${logoImg}")`,
+              maskImage: `url("${logoImg}")`,
+              WebkitMaskSize: "contain",
+              maskSize: "contain",
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "center",
+              maskPosition: "center",
+              background:
+                "linear-gradient(135deg, hsl(var(--primary)) 0%, #0f766e 100%)",
+              filter: "drop-shadow(0 0 28px hsl(var(--primary) / 0.35))",
+            }}
+          />
         </div>
       </div>
     </section>

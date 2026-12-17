@@ -1,17 +1,26 @@
 import { useState, useEffect } from "react";
+import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Home,
-  User,
-  MessageSquareQuote,
   Briefcase,
+  MessageSquareQuote,
   Mail,
-  FileUser,
   Moon,
   Sun,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/ThemeProvider";
+import { playThemeTransition } from "@/lib/theme-transition";
+import logoImg from "@/assets/MY LOGO.png";
+
+const NAV_ITEMS = [
+  { id: "home", label: "Home", icon: Home },
+  { id: "projects", label: "Projects", icon: Briefcase },
+  { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { id: "contact", label: "Contact", icon: Mail },
+];
 
 export const TopBar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -22,15 +31,15 @@ export const TopBar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 12);
     };
-
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["home", "about", "projects", "testimonials", "contact"];
+    const sectionIds = ["home", "projects", "testimonials", "contact"];
     if (location.pathname !== "/") {
       setActiveSection("");
       return;
@@ -50,7 +59,7 @@ export const TopBar = () => {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
+      { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -74,142 +83,131 @@ export const TopBar = () => {
         : "light"
       : theme;
 
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
 
-  const navItems = [
-    { id: "home", icon: Home, label: "Home" },
-    { id: "about", icon: User, label: "About" },
-    { id: "projects", icon: Briefcase, label: "Projects" },
-    { id: "testimonials", icon: MessageSquareQuote, label: "Testimonials" },
-    { id: "contact", icon: Mail, label: "Contact" },
-  ];
+    playThemeTransition(
+      () => {
+        flushSync(() => setTheme(nextTheme));
+      },
+      {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      },
+    );
+  };
 
   return (
     <>
-      {/* Desktop & Tablet Navigation - Top */}
       <header
-        className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-background/80 backdrop-blur-md shadow-md dark:bg-background/90"
-            : "bg-transparent"
+        className={`fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-transparent transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.25)]" : ""
         }`}
       >
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <nav className="flex items-center gap-2 lg:gap-4">
-              {navItems.map(({ id, icon: Icon, label }) => {
+        <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between px-4 sm:h-[88px] sm:px-6">
+          <div className="flex items-center gap-1 lg:gap-14">
+            <a
+              href="#home"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection("home");
+              }}
+              className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-8 w-8 flex-shrink-0"
+                style={{
+                  WebkitMaskImage: `url("${logoImg}")`,
+                  maskImage: `url("${logoImg}")`,
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                  backgroundColor: "hsl(var(--foreground))",
+                }}
+              />
+              <span className="text-[20px] font-bold leading-none text-foreground">
+                La Awe
+              </span>
+            </a>
+
+            <nav
+              aria-label="Primary navigation"
+              className="hidden sm:flex items-center gap-1 lg:gap-8"
+            >
+              {NAV_ITEMS.map(({ id, label }) => {
                 const active = activeSection === id;
                 return (
                   <button
                     key={id}
                     onClick={() => scrollToSection(id)}
-                    className={`flex items-center gap-2 min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg hover:bg-secondary hover:scale-110 transition-smooth group ${
-                      active ? "bg-primary/10 text-primary" : ""
+                    className={`inline-flex h-[38px] items-center justify-center rounded-[12px] px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:px-2.5 lg:px-4 lg:text-[15px] ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                     }`}
-                    aria-label={label}
                     aria-current={active ? "location" : undefined}
                   >
-                    <Icon
-                      className={`w-5 h-5 ${
-                        active ? "text-primary" : "text-foreground"
-                      }`}
-                    />
-                    <span
-                      className={`hidden lg:inline text-sm font-medium ${
-                        active ? "text-primary" : "text-foreground"
-                      }`}
-                    >
-                      {label}
-                    </span>
+                    {label}
                   </button>
                 );
               })}
             </nav>
+          </div>
 
-            <div className="flex items-center gap-2">
-              {/* Theme Toggle Button */}
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={toggleTheme}
-                className="h-11 w-11 hover:scale-105 transition-transform"
-                aria-label="Toggle theme"
-              >
-                <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              </Button>
+          <div className="flex items-center gap-2 lg:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary/50 hover:bg-secondary/70 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label="Toggle theme"
+            >
+              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            </button>
 
-              {/* CV Button */}
-              <Button
-                variant="default"
-                size="sm"
-                onClick={() =>
-                  window.open(
-                    "https://drive.google.com/file/d/1gfIXAb1eDbCpyJdg6m3z_29u8LRTMXbQ/preview",
-                    "_blank",
-                    "noopener,noreferrer",
-                  )
-                }
-                className="h-11 bg-primary hover:bg-primary/90 text-primary-foreground hover:scale-105 transition-transform"
-              >
-                <FileUser className="w-4 h-4 mr-2" />
-                My CV
-              </Button>
-            </div>
+            <Button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="btn-glow hidden h-12 items-center rounded-[16px] bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 sm:inline-flex lg:px-5 lg:text-[15px]"
+            >
+              Let’s Talk <span aria-hidden="true">↗</span>
+            </Button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation - Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-t border-border shadow-lg">
-        <div className="grid grid-cols-5 gap-1 px-2 py-2">
-          {navItems.map(({ id, icon: Icon, label }) => (
-            <button
-              key={id}
-              onClick={() => scrollToSection(id)}
-              className="flex flex-col items-center justify-center gap-1 py-2 px-1 min-h-[44px] rounded-lg hover:bg-secondary active:scale-95 transition-all"
-              aria-label={label}
-            >
-              <Icon className="w-5 h-5 text-foreground" />
-              <span className="text-[10px] text-foreground/80 font-medium">
-                {label}
-              </span>
-            </button>
-          ))}
+      {/* Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="sm:hidden fixed bottom-0 inset-x-0 z-50 border-t border-border/70 bg-background/95 backdrop-blur-xl"
+      >
+        <div className="grid grid-cols-4 gap-1 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+          {NAV_ITEMS.map(({ id, icon: Icon, label }) => {
+            const active = activeSection === id;
+            return (
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[10px] font-medium transition-colors ${
+                  active
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                }`}
+                aria-label={label}
+                aria-current={active ? "location" : undefined}
+              >
+                <Icon className="h-5 w-5" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </div>
       </nav>
-
-      {/* Mobile Top Actions */}
-      <div className="md:hidden fixed top-4 left-0 right-0 z-50 px-4 flex items-center justify-between pointer-events-none">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={toggleTheme}
-          className="h-11 w-11 bg-background/80 backdrop-blur-sm shadow-lg hover:scale-105 transition-transform pointer-events-auto"
-          aria-label="Toggle theme"
-        >
-          <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        </Button>
-
-        <Button
-          variant="default"
-          size="sm"
-          onClick={() =>
-            window.open(
-              "https://drive.google.com/file/d/1gfIXAb1eDbCpyJdg6m3z_29u8LRTMXbQ/preview",
-              "_blank",
-              "noopener,noreferrer",
-            )
-          }
-          className="h-11 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-transform pointer-events-auto"
-        >
-          <FileUser className="w-4 h-4" />
-          My CV
-        </Button>
-      </div>
     </>
   );
 };

@@ -40,6 +40,11 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
+    --badge-bg: 168 60% 90%;
+    --badge-fg: 174 70% 28%;
+    --dim: 220 10% 45%;
+    --active-surface: 168 60% 90%;
+
     /* Smooth transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -50,33 +55,38 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 30% 10%;
-    --foreground: 220 20% 98%;
+    --background: 217 37% 7%;
+    --foreground: 210 40% 96%;
 
-    --card: 220 25% 15%;
-    --card-foreground: 220 20% 98%;
+    --card: 210 27% 12%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 220 25% 15%;
-    --popover-foreground: 220 20% 98%;
+    --popover: 210 27% 12%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 174 70% 50%;
-    --primary-foreground: 220 30% 10%;
+    --primary: 172 66% 50%;
+    --primary-foreground: 173 68% 7%;
 
-    --secondary: 220 20% 20%;
-    --secondary-foreground: 220 20% 98%;
+    --secondary: 212 22% 15%;
+    --secondary-foreground: 210 30% 92%;
 
-    --muted: 220 20% 20%;
-    --muted-foreground: 220 10% 60%;
+    --muted: 212 22% 15%;
+    --muted-foreground: 213 15% 75%;
 
-    --accent: 174 70% 50%;
-    --accent-foreground: 220 30% 10%;
+    --accent: 172 66% 50%;
+    --accent-foreground: 173 68% 7%;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 220 20% 98%;
 
-    --border: 220 20% 25%;
-    --input: 220 20% 25%;
-    --ring: 174 70% 50%;
+    --border: 215 16% 20%;
+    --input: 215 16% 20%;
+    --ring: 172 66% 50%;
+
+    --badge-bg: 177 47% 14%;
+    --badge-fg: 172 66% 50%;
+    --dim: 214 13% 61%;
+    --active-surface: 184 42% 14%;
   }
 }
 
@@ -95,10 +105,49 @@ All colors MUST be HSL.
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
   }
 }
 
 @layer utilities {
+  .badge-section {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: hsl(var(--badge-bg));
+    color: hsl(var(--badge-fg));
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 6px 16px;
+    border-radius: 9999px;
+  }
+
+  .text-dim {
+    color: hsl(var(--dim));
+  }
+
+  .bg-active-surface {
+    background-color: hsl(var(--active-surface));
+  }
+
+  .btn-glow {
+    box-shadow: 0 0 28px hsl(var(--primary) / 0.22);
+  }
+
   .transition-smooth {
     transition: var(--transition-smooth);
   }
@@ -209,5 +258,103 @@ All colors MUST be HSL.
 
   .stagger-item[data-delay-index] {
     transition-delay: 0ms;
+  }
+}
+
+/* Theme switch: soft water-drop ripple reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-circle-reveal 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(
+      0px at var(--theme-switch-x, 50%) var(--theme-switch-y, 50%)
+    );
+  }
+  to {
+    clip-path: circle(
+      var(--theme-switch-radius, 150vmax) at var(--theme-switch-x, 50%)
+        var(--theme-switch-y, 50%)
+    );
+  }
+}
+
+.theme-ripple-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.theme-ripple-ring {
+  position: absolute;
+  left: var(--theme-switch-x, 50%);
+  top: var(--theme-switch-y, 50%);
+  width: 460px;
+  height: 460px;
+  margin: -230px 0 0 -230px;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary) / 0.3);
+  box-shadow: 0 0 24px hsl(var(--primary) / 0.16);
+  filter: blur(0.4px);
+  opacity: 0;
+  transform: scale(0.15);
+  animation: theme-ripple-ring 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.theme-ripple-ring:nth-child(2) {
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-width: 1.5px;
+  border-color: hsl(var(--primary) / 0.17);
+  box-shadow: 0 0 30px hsl(var(--primary) / 0.1);
+  animation-duration: 1300ms;
+  animation-delay: 140ms;
+}
+
+@keyframes theme-ripple-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  22% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes theme-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: theme-fade 280ms ease-out both;
+  }
+
+  .theme-ripple-ring {
+    display: none;
   }
 }
