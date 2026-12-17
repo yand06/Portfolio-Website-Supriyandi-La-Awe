@@ -21,7 +21,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "3",
-    name: "***** (Akun anonim)",
+    name: "Fastwork Client",
     role: "Client",
     company: "Fastwork",
     content: "Excellent.",
@@ -29,14 +29,6 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "4",
-    name: "rpamwvnx",
-    role: "Client",
-    company: "Fastwork",
-    content: "Impressive work, the result is very satisfying.",
-    rating: 5,
-  },
-  {
-    id: "5",
     name: "rpamwvnx",
     role: "Client",
     company: "Fastwork",

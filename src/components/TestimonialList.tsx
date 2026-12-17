@@ -45,7 +45,7 @@ export const TestimonialList = ({ testimonials }: TestimonialListProps) => {
           </h2>
           <Button
             variant="ghost"
-            className="text-primary hover:text-white hover:bg-primary transition-colors"
+            className="min-h-[44px] text-primary hover:text-primary-foreground hover:bg-primary transition-colors"
             onClick={handleViewAll}
           >
             View All
