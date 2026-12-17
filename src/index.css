@@ -19,16 +19,16 @@ All colors MUST be HSL.
     --popover-foreground: 220 30% 10%;
 
     /* Teal primary accent */
-    --primary: 174 70% 41%;
+    --primary: 174 70% 28%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 15% 96%;
     --secondary-foreground: 220 30% 20%;
 
     --muted: 220 15% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted-foreground: 220 10% 42%;
 
-    --accent: 174 70% 41%;
+    --accent: 174 70% 28%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -36,7 +36,7 @@ All colors MUST be HSL.
 
     --border: 220 15% 90%;
     --input: 220 15% 90%;
-    --ring: 174 70% 41%;
+    --ring: 174 70% 28%;
 
     --radius: 0.75rem;
 
@@ -90,6 +90,7 @@ All colors MUST be HSL.
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
       sans-serif;
     padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
   }
 
   html {
@@ -221,17 +222,26 @@ All colors MUST be HSL.
   .stagger-item-lg[data-delay-index="5"] {
     transition-delay: 750ms;
   }
+}
 
-  @layer utilities {
-    .transition-smooth {
-      @apply transition-all duration-300 ease-in-out;
-    }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  @media (max-width: 768px) {
-    main {
-      @apply pb-20; /* Space untuk bottom nav */
-      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
-    }
+  .scroll-hidden,
+  .scroll-hidden-left,
+  .scroll-hidden-right,
+  .scroll-hidden-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .hover-lift,
+  .hover-glow,
+  .transition-smooth {
+    transition: none;
   }
 }

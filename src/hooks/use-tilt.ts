@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from "react";
+import type { MutableRefObject } from "react";
 
 interface TiltState {
   x: number;
@@ -6,14 +7,21 @@ interface TiltState {
 }
 
 export function useTilt() {
-  const elementRef = useRef<HTMLDivElement>(null);
+  const elementRef: MutableRefObject<HTMLElement | null> = useRef<HTMLElement | null>(null);
   const [tilt, setTilt] = useState<TiltState>({ x: 0, y: 0 });
 
-  const setRef = useCallback((el: HTMLDivElement | null) => {
+  const setRef = useCallback((el: HTMLElement | null) => {
     elementRef.current = el;
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      (window.matchMedia("(hover: none)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
     const el = elementRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
