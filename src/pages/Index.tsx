@@ -14,46 +14,45 @@ interface IndexProps {
 }
 
 const Index = ({ projects }: IndexProps) => {
+  const visibleProducts = products.filter(
+    (product) =>
+      product.title.trim().toLowerCase() !== "coming soon" &&
+      Boolean(product.link) &&
+      product.link !== "#",
+  );
+
   return (
     <div className="min-h-screen">
       <TopBar />
 
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
+      <main className="container mx-auto px-4 py-8 pb-24 md:pb-8 max-w-4xl">
         {/* Hero Section */}
         <section id="home" className="pt-20 pb-8">
           <ProfileCard profile={profile} />
         </section>
 
         {/* About Section */}
-        <section id="about">
-          <AboutMe />
-        </section>
+        <AboutMe />
 
         {/* Projects Section */}
-        <section id="projects">
-          <ProjectList projects={projects} />
-        </section>
+        <ProjectList projects={projects} />
 
         {/* Products Section */}
-        <section id="products">
-          <ProductList products={products} />
-        </section>
+        {visibleProducts.length > 0 && (
+          <ProductList products={visibleProducts} />
+        )}
 
         {/* Testimonials Section */}
-        <section id="testimonials">
-          <TestimonialList testimonials={testimonials} />
-        </section>
+        <TestimonialList testimonials={testimonials} />
 
         {/* Call to Action */}
-        <section id="contact">
-          <CallToAction email={profile.email} />
-        </section>
+        <CallToAction email={profile.email} />
       </main>
 
       {/* Footer */}
-      <footer className="container mx-auto px-4 max-w-4xl mb-16">
+      <div className="container mx-auto px-4 max-w-4xl mb-16">
         <Footer />
-      </footer>
+      </div>
     </div>
   );
 };

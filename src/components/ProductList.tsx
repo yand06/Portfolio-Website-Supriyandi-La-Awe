@@ -25,7 +25,7 @@ export const ProductList = ({ products }: ProductListProps) => {
   const titleAnimation = useScrollAnimation();
 
   return (
-    <section className="py-12">
+    <section id="products" className="py-12">
       <div
         ref={titleAnimation.elementRef}
         className={`flex items-center justify-between mb-6 transition-all duration-700 ${
