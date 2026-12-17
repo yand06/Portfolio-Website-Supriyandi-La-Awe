@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { MutableRefObject } from "react";
 
 interface UseScrollAnimationOptions {
   threshold?: number;
@@ -13,7 +14,8 @@ export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {
     triggerOnce = true,
   } = options;
 
-  const elementRef = useRef<HTMLDivElement>(null);
+  const elementRef: MutableRefObject<HTMLDivElement | null> =
+    useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
