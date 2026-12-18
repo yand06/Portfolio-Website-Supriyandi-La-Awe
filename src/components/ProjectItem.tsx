@@ -13,6 +13,13 @@ interface ProjectItemProps {
 }
 
 const TAG_STYLES: Record<string, string> = {
+  Java: "border-orange-500/30 bg-orange-500/10 text-orange-700 dark:border-orange-400/25 dark:bg-orange-400/10 dark:text-orange-300",
+  MySQL:
+    "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300",
+  JDBC:
+    "border-slate-400/30 bg-slate-400/10 text-slate-700 dark:border-slate-400/25 dark:bg-slate-400/10 dark:text-slate-300",
+  JasperReports:
+    "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300",
   React:
     "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300",
   "Spring Boot":

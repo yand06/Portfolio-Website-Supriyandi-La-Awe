@@ -19,7 +19,7 @@ export const ProjectList = ({ projects }: ProjectListProps) => {
       title: "Cash Flow Management System",
       description:
         "A personal finance app to track daily expenses, budgeting, and savings goals.",
-      tags: ["React", "Spring Boot", "PostgreSQL"],
+      tags: ["Java", "MySQL", "JDBC"],
       href: cashFlow?.githubUrl || REPO_URL,
       thumbnail:
         cashFlow?.heroImage ||
@@ -29,7 +29,7 @@ export const ProjectList = ({ projects }: ProjectListProps) => {
       title: "Buy Tracker Sheet",
       description:
         "A simple application to manage and analyze buy/sell records for trading activities.",
-      tags: ["React", "Spring Boot", "PostgreSQL"],
+      tags: ["Java", "MySQL"],
       href: REPO_URL,
       thumbnail: uiDesktop,
     },
@@ -37,7 +37,7 @@ export const ProjectList = ({ projects }: ProjectListProps) => {
       title: "Employee Selection Decision Support",
       description:
         "A web-based DSS to help the HR team make objective and consistent employee selections.",
-      tags: ["React", "Spring Boot", "PostgreSQL"],
+      tags: ["Java", "MySQL", "JasperReports"],
       href: employeeSelection?.githubUrl || REPO_URL,
       thumbnail:
         employeeSelection?.heroImage ||
