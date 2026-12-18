@@ -1,4 +1,4 @@
-import { Mail, Send } from "lucide-react";
+import { Briefcase, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoImg from "@/assets/MY LOGO.png";
 
@@ -76,8 +76,8 @@ export const CallToAction = ({ email }: CallToActionProps) => {
                 variant="outline"
                 className="h-[52px] w-full rounded-xl border border-white/20 bg-transparent px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary/60 hover:bg-white/[0.08] sm:w-auto"
               >
-                <Send className="w-4 h-4" />
-                Get in Touch
+                <Briefcase className="w-4 h-4" />
+                Hire Me on Fastwork
               </Button>
             </div>
           </div>
